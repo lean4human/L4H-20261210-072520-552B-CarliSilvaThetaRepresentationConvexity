@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072520-552B-CarliSilvaThetaRepresentationConvexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a finite simple graph with $n=|V|\\ge 1$. Let $k\\in\\mathbb R$ satisfy $0<k\\le n$.\n\nDefine $\\texttt{M}_k(G)$ as the set of vectors $x\\in\\mathbb R_{\\ge 0}^V$ for which there exist a real symmetric matrix $M$ indexed by $V\\times V$ and a family $(u_i)_{i\\in V}$ of vectors in $\\mathbb R^V$ satisfying\n$$\n0\\preceq M\\preceq I,\\qquad \\operatorname{tr}(M)=k,\n$$\n$$\n\\langle u_i,u_i\\rangle=1\\ \\text{for every }i\\in V,\\qquad\n\\langle u_i,u_j\\rangle=0\\ \\text{whenever }\\{i,j\\}\\in E,\n$$\nand\n$$\nx_i=u_i^{\\mathsf T}Mu_i\\qquad\\text{for every }i\\in V.\n$$\nHere $0\\preceq M\\preceq I$ means that $M$ and $I-M$ are positive semidefinite, with $I$ the identity matrix. The same $M$ and the same vector family realize all coordinates.\n\nIs $\\texttt{M}_k(G)$ convex for every such $G$ and every such $k$?",
+          "title": "Convexity of the k-fold theta orthonormal representation set (Carli Silva et al., Question (iv), first clause)",
+          "value": "Theorem 16 expresses $\\varphi_k(G,\\cdot)$ on nonnegative weights as the support function of $\\texttt{M}_k(G)$. The question asks whether the vectors produced by the matrix and orthonormal representation already form a convex set."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是有限简单图，且 $n=|V|\\ge 1$。实数 $k$ 满足 $0<k\\le n$。\n\n定义 $\\texttt{M}_k(G)$ 为满足以下条件的向量 $x\\in\\mathbb R_{\\ge 0}^V$ 的集合。存在一个以 $V\\times V$ 为指标的实对称矩阵 $M$ 和一族 $\\mathbb R^V$ 中的向量 $(u_i)_{i\\in V}$，使得\n$$\n0\\preceq M\\preceq I,\\qquad \\operatorname{tr}(M)=k,\n$$\n$$\n\\forall i\\in V,\\ \\langle u_i,u_i\\rangle=1,\\qquad\n\\forall \\{i,j\\}\\in E,\\ \\langle u_i,u_j\\rangle=0,\n$$\n以及\n$$\n\\forall i\\in V,\\quad x_i=u_i^{\\mathsf T}Mu_i.\n$$\n其中 $I$ 是单位矩阵，$0\\preceq M\\preceq I$ 表示 $M$ 和 $I-M$ 都是半正定矩阵。所有坐标由同一个 $M$ 和同一族向量实现。\n\n对所有这样的 $G$ 和 $k$，$\\texttt{M}_k(G)$ 都是凸集吗？",
+          "title": "k 重 theta 正交归一表示集的凸性（Carli Silva 等，第 (iv) 项第一问）",
+          "value": "定理 16 将非负权重上的 $\\varphi_k(G,\\cdot)$ 表为 $\\texttt{M}_k(G)$ 的支撑函数。本题询问由矩阵与正交归一表示实现的向量是否本身构成凸集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcel K. Carli Silva",
+          "Gabriel Coutinho",
+          "Thiago Oliveira",
+          "Levent Tunçel"
+        ],
+        "locator": "§7, “Open questions,” item (iv), first clause, p. 17. “Is the orthonormal representation set Mₖ(G) convex?”",
+        "path": "README.md",
+        "prior_credit": "The four authors posed the question in arXiv:2609.06312v1. TrureTuring's cited Lean theorem gives a negative answer to the convexity clause using the five-cycle at k = 2.",
+        "revision": "4f7ad2268f0384196bd9069dc43d130142ff8606",
+        "sha256": "f3fe24f59dcdb813be0cf582a21da4bfaa14a93c9e46d7f5fd951ddc8f7aef73"
+      },
+      "state": "preparing",
+      "target_digest": "e2012ef38a5498a7a1b6ec25e8ba9abef348310182660116c0476b6b9fc951ae"
+    }
+  }
 }
