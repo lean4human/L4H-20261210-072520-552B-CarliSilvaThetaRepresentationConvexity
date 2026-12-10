@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton vertex type satisfies the size guard and has no adjacent pairs. A positive trace is infeasible for the zero-vertex case.",
+      "clause": "graph-domain",
+      "conclusion": "For each admitted graph, the remaining universally quantified assertion asks for real convexity of its representation set.",
+      "definitions": "Fintype.card V reads the vertex count, and SimpleGraph V provides an irreflexive symmetric adjacency relation.",
+      "dependencies": "The graph domain uses the finite-type, cardinality, and simple-graph notions provided by Mathlib.",
+      "hypotheses": "The guard 1 ≤ Fintype.card V implements the nonempty finite vertex set. Finiteness supplies decidable equality for vertex indexing.",
+      "nonvacuity": "The quantifiers include the singleton graph as a basic instance and the five-cycle on Fin 5 as an instance with edges.",
+      "quantifiers": "The outer universal binder ranges over finite vertex types, and the next graph binder ranges over every simple graph on each such type.",
+      "scope_and_credit": "The graph domain is shared by the definition in the proof of Theorem 16 and the convexity clause of item (iv).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper endpoint k = n is included and gives M = I by trace-zero rigidity of I minus M. At k = 0 the set extends to the zero singleton.",
+      "clause": "trace-parameter",
+      "conclusion": "The target requests convexity for each of the permitted real parameters, including fractional parameters.",
+      "definitions": "The vertex count is coerced to the reals in the upper bound, and k is also used as the exact matrix trace.",
+      "dependencies": "Feasibility of the bound follows by taking traces of M and I minus M, and existence uses only the identity matrix and real scalar division.",
+      "hypotheses": "The lower bound is strict and the upper bound is weak. The latter is the feasible trace bound for a positive semidefinite contraction.",
+      "nonvacuity": "For every positive k ≤ n, the diagonal scalar matrix (k/n)I and the coordinate basis provide an admissible realization.",
+      "quantifiers": "After a graph is fixed, every real scalar k satisfying both inequalities is included under the universal binder.",
+      "scope_and_credit": "Theorem 16 states k > 0. The frozen upper bound describes its feasible trace range, and the paragraph after the theorem highlights k > 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = n the trace of I minus M vanishes and M equals I. Interior traces admit a scalar multiple of I for any graph.",
+      "clause": "matrix-constraints",
+      "conclusion": "This conjunction defines the admissible matrices used in every representation-set realization for the convexity claim.",
+      "definitions": "PosSemidef implies real symmetry and positivity. PosSemidef for I minus M expresses the upper bound in the paper’s matrix order.",
+      "dependencies": "The correspondence uses Mathlib matrix positivity and trace, and the paper defines the pairing as the trace of a product.",
+      "hypotheses": "The witness is indexed by V on both axes and satisfies M.trace = k, which equals the paper’s trace pairing with the identity.",
+      "nonvacuity": "The diagonal matrix with two ones and three zeros realizes trace two on five vertices and satisfies both semidefinite conditions.",
+      "quantifiers": "A membership witness uses an existentially quantified matrix whose three properties hold simultaneously.",
+      "scope_and_credit": "The proof of Theorem 16 uses the full class of real positive semidefinite contractions with exact trace as its matrix domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph with no edges makes the adjacency implications vacuous. Unit length still applies to every vertex in that graph.",
+      "clause": "unit-and-edge-orthogonality",
+      "conclusion": "The two conditions supply the precise orthonormal representation used in the set defining the convexity assertion.",
+      "definitions": "A value u i belongs to the V-indexed real coordinate space. The Lean dot product expresses the real inner product in the paper.",
+      "dependencies": "Section 3 supplies the representation convention, and the proof of Theorem 9 confirms the edge condition via the Gram constraint.",
+      "hypotheses": "Each self inner product is one, and each G.Adj pair has inner product zero. The paper’s complement convention yields this adjacency relation.",
+      "nonvacuity": "Assigning each vertex its own coordinate unit vector gives a valid family even for the complete graph.",
+      "quantifiers": "The family binds a vector for each vertex. Its unit condition ranges over vertices and its orthogonality condition ranges over adjacent pairs.",
+      "scope_and_credit": "The proof of Theorem 16 uses a family in real dimension equal to the vertex count under the convention established in Section 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order bounds and unit norms imply each coordinate lies in [0,1]. At full trace the unique output is the all-ones vector.",
+      "clause": "nonnegative-coordinates-and-shared-witnesses",
+      "conclusion": "The membership predicate is the image defined by the paper’s coordinate formula x_i = u_i^T M u_i with the shared witnesses.",
+      "definitions": "The ambient set consists of V-indexed real vectors with nonnegative coordinates. The equality uses matrix-vector multiplication and the real dot product.",
+      "dependencies": "The equality is built from Mathlib’s real matrix-vector product and dot product, and positivity gives the ambient coordinate bounds.",
+      "hypotheses": "For a fixed x, the witnesses meet the matrix, vector, and coordinate requirements jointly. Semidefinite positivity is compatible with the explicit nonnegativity clause.",
+      "nonvacuity": "The coordinate basis with M = (k/n)I yields the constant vector k/n, so every admissible set has at least one element.",
+      "quantifiers": "For each x, one matrix and one vector family are chosen before the universal requirement on every output coordinate.",
+      "scope_and_credit": "The proof of Theorem 16 defines the represented points themselves. Its support-function identity motivates the question posed in Section 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and unit weights reproduce the original points. At k = n the set is the all-ones singleton and satisfies convexity.",
+      "clause": "universal-convexity",
+      "conclusion": "The affirmative answer is closure of the realized points under real convex combinations. The universal assertion can be refuted by a single admissible pair.",
+      "definitions": "Convex ℝ applies to the set thetaRepresentationSet G k in the real vector space of all functions from V to ℝ.",
+      "dependencies": "The target depends on Mathlib’s real convexity predicate and the frozen representation-set definition. The separate disproof cites the pinned TrureTuring theorem.",
+      "hypotheses": "The graph and parameter guards are exactly those of the preceding clauses. Each membership test uses the same fixed graph and trace.",
+      "nonvacuity": "The admitted pair consisting of the five-cycle and trace two has member points and admits the counterexample to their convex closure cited in the upstream result.",
+      "quantifiers": "The claim asks for convexity at every permissible pair of graph and trace. Convexity quantifies over two members and nonnegative real weights summing to one.",
+      "scope_and_credit": "Carli Silva, Coutinho, Oliveira, and Tunçel pose the convexity question as the first clause of item (iv). The closed convex lower hull is their distinct second question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f9251845ec47a930ec674de1256fe986fe1f9d4a5563669b7a658dd92c1223f2",
+  "repository": "lean4human/L4H-20261210-072520-552B-CarliSilvaThetaRepresentationConvexity",
+  "reviewer_operation": "site-review-XtXo0WQ2PBKozr7gksRI0oiHkUE1ybNwh2q614T1aF8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement spells out the first clause of item (iv) using the set definition in the proof of Theorem 16 and the unit and orthogonality convention in Section 3 calibrated by the Gram constraint of Theorem 9. The clauses cover the graph and parameter quantifiers, nonnegative coordinates, shared matrix and vector witnesses, both semidefinite conditions, exact trace, unit norms, edge orthogonality, every quadratic coordinate, and real convexity. The restriction to the feasible positive trace range retains all positive-trace instances with realizations. The paper presents the closed convex lower hull as a distinct next question.",
+  "source_digest": "f3fe24f59dcdb813be0cf582a21da4bfaa14a93c9e46d7f5fd951ddc8f7aef73",
+  "target_id": "proposition"
+}

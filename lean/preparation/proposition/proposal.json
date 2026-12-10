@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple graph with $n=|V|\\ge 1$.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V], 1 ≤ Fintype.card V →\n    ∀ (G : SimpleGraph V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $k\\in\\mathbb R$ satisfy $0<k\\le n$.",
+      "id": "trace-parameter",
+      "lean_fragment": "∀ (G : SimpleGraph V) (k : ℝ), 0 < k → k ≤ Fintype.card V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\texttt{M}_k(G)$ as the set of vectors $x\\in\\mathbb R_{\\ge 0}^V$ for which there exist a real symmetric matrix $M$ indexed by $V\\times V$ and a family $(u_i)_{i\\in V}$ of vectors in $\\mathbb R^V$ satisfying\n$$\n0\\preceq M\\preceq I,\\qquad \\operatorname{tr}(M)=k,\n$$",
+      "id": "matrix-constraints",
+      "lean_fragment": "∃ M : Matrix V V ℝ,\n    M.PosSemidef ∧ (1 - M).PosSemidef ∧ M.trace = k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\langle u_i,u_i\\rangle=1\\ \\text{for every }i\\in V,\\qquad\n\\langle u_i,u_j\\rangle=0\\ \\text{whenever }\\{i,j\\}\\in E,\n$$",
+      "id": "unit-and-edge-orthogonality",
+      "lean_fragment": "∃ u : V → V → ℝ,\n      (∀ i, u i ⬝ᵥ u i = 1) ∧\n      (∀ i j, G.Adj i j → u i ⬝ᵥ u j = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\texttt{M}_k(G)$ as the set of vectors $x\\in\\mathbb R_{\\ge 0}^V$ for which there exist a real symmetric matrix $M$ indexed by $V\\times V$ and a family $(u_i)_{i\\in V}$ of vectors in $\\mathbb R^V$ satisfying\n$$\n0\\preceq M\\preceq I,\\qquad \\operatorname{tr}(M)=k,\n$$\n$$\n\\langle u_i,u_i\\rangle=1\\ \\text{for every }i\\in V,\\qquad\n\\langle u_i,u_j\\rangle=0\\ \\text{whenever }\\{i,j\\}\\in E,\n$$\nand\n$$\nx_i=u_i^{\\mathsf T}Mu_i\\qquad\\text{for every }i\\in V.\n$$\nHere $0\\preceq M\\preceq I$ means that $M$ and $I-M$ are positive semidefinite, with $I$ the identity matrix. The same $M$ and the same vector family realize all coordinates.",
+      "id": "nonnegative-coordinates-and-shared-witnesses",
+      "lean_fragment": "{x | (∀ i, 0 ≤ x i) ∧ ∃ M : Matrix V V ℝ,\n    M.PosSemidef ∧ (1 - M).PosSemidef ∧ M.trace = k ∧\n    ∃ u : V → V → ℝ,\n      (∀ i, u i ⬝ᵥ u i = 1) ∧\n      (∀ i j, G.Adj i j → u i ⬝ᵥ u j = 0) ∧\n      (∀ i, x i = u i ⬝ᵥ (M *ᵥ u i))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\texttt{M}_k(G)$ convex for every such $G$ and every such $k$?",
+      "id": "universal-convexity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V], 1 ≤ Fintype.card V →\n    ∀ (G : SimpleGraph V) (k : ℝ), 0 < k → k ≤ Fintype.card V →\n      Convex ℝ (thetaRepresentationSet G k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f7ad2268f0384196bd9069dc43d130142ff8606",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the affirmative convexity assertion for every finite nonempty simple graph and positive feasible real trace. The fixed TrureTuring declaration refutes that assertion on the five-cycle at $k=2$.",
+      "credit": "Marcel K. Carli Silva, Gabriel Coutinho, Thiago Oliveira, and Levent Tunçel pose the first clause of Open Questions (iv) in arXiv:2609.06312v1. The separate Lean disproof is credited to the cited TrureTuring declaration.",
+      "motivation": "Theorem 16 represents the weighted parameter $\\varphi_k(G,\\cdot)$ on nonnegative weights as the support function of the orthonormal representation set. The authors ask whether the set of jointly realized vectors is already convex.",
+      "statement": "Let $G=(V,E)$ be a finite simple graph with $n=|V|\\ge 1$. Let $k\\in\\mathbb R$ satisfy $0<k\\le n$.\n\nDefine $\\texttt{M}_k(G)$ as the set of vectors $x\\in\\mathbb R_{\\ge 0}^V$ for which there exist a real symmetric matrix $M$ indexed by $V\\times V$ and a family $(u_i)_{i\\in V}$ of vectors in $\\mathbb R^V$ satisfying\n$$\n0\\preceq M\\preceq I,\\qquad \\operatorname{tr}(M)=k,\n$$\n$$\n\\langle u_i,u_i\\rangle=1\\ \\text{for every }i\\in V,\\qquad\n\\langle u_i,u_j\\rangle=0\\ \\text{whenever }\\{i,j\\}\\in E,\n$$\nand\n$$\nx_i=u_i^{\\mathsf T}Mu_i\\qquad\\text{for every }i\\in V.\n$$\nHere $0\\preceq M\\preceq I$ means that $M$ and $I-M$ are positive semidefinite, with $I$ the identity matrix. The same $M$ and the same vector family realize all coordinates.\n\nIs $\\texttt{M}_k(G)$ convex for every such $G$ and every such $k$?",
+      "title": "Convexity of the k-fold theta orthonormal representation set (Carli Silva et al., Question (iv), first clause)"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化了有限非空简单图和可行正实数迹参数上的全称凸性命题。固定的 TrureTuring 声明用五环及 $k=2$ 否证该命题。",
+      "credit": "Marcel K. Carli Silva、Gabriel Coutinho、Thiago Oliveira 和 Levent Tunçel 在 arXiv:2609.06312v1 第 7 节第 (iv) 项第一问提出凸性问题。Lean 否证归于所引 TrureTuring 声明。",
+      "motivation": "定理 16 将非负权重上的 $\\varphi_k(G,\\cdot)$ 写成正交归一表示集的支撑函数。作者追问由同一矩阵与同一向量族共同实现的向量是否构成凸集。",
+      "statement": "设 $G=(V,E)$ 是有限简单图，且 $n=|V|\\ge 1$。实数 $k$ 满足 $0<k\\le n$。\n\n定义 $\\texttt{M}_k(G)$ 为满足以下条件的向量 $x\\in\\mathbb R_{\\ge 0}^V$ 的集合。存在一个以 $V\\times V$ 为指标的实对称矩阵 $M$ 和一族 $\\mathbb R^V$ 中的向量 $(u_i)_{i\\in V}$，使得\n$$\n0\\preceq M\\preceq I,\\qquad \\operatorname{tr}(M)=k,\n$$\n$$\n\\forall i\\in V,\\ \\langle u_i,u_i\\rangle=1,\\qquad\n\\forall \\{i,j\\}\\in E,\\ \\langle u_i,u_j\\rangle=0,\n$$\n以及\n$$\n\\forall i\\in V,\\quad x_i=u_i^{\\mathsf T}Mu_i.\n$$\n其中 $I$ 是单位矩阵，$0\\preceq M\\preceq I$ 表示 $M$ 和 $I-M$ 都是半正定矩阵。所有坐标由同一个 $M$ 和同一族向量实现。\n\n对所有这样的 $G$ 和 $k$，$\\texttt{M}_k(G)$ 都是凸集吗？",
+      "title": "k 重 theta 正交归一表示集的凸性（Carli Silva 等，第 (iv) 项第一问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072520-552B-CarliSilvaThetaRepresentationConvexity",
+  "review_scope": {
+    "boundary_cases": "The trace bound includes k = |V|, where only the identity satisfies the matrix conditions. At k = 0 the extension is the zero singleton. With positive k above |V|, or on an empty vertex type, the membership conditions are infeasible.",
+    "correspondence": {
+      "conclusion": "The Lean target asserts real convexity of the representation set for all admitted graphs and trace parameters. The proposition is affirmative and the accompanying Solution.lean has the type of its negation.",
+      "correspondence": "Trace pairing with the identity is matrix trace. The complement convention in the source and the Gram constraint of Theorem 9 both give orthogonality on edges of G. Unfolding the frozen definitions gives the displayed set and assertion.",
+      "definitions": "Membership in the nonnegative vertex-coordinate space requires a common real symmetric positive semidefinite contraction with exact trace and a common family of vertex-indexed unit vectors orthogonal on graph edges. Each vertex coordinate is the associated quadratic form.",
+      "hypotheses": "The target quantifies over every finite nonempty simple graph and every real k with 0 < k ≤ |V|, the feasible positive trace range. The paper’s construction takes one matrix and one family for each member of the set.",
+      "reviewer": "site-review-XtXo0WQ2PBKozr7gksRI0oiHkUE1ybNwh2q614T1aF8",
+      "scope": "The source question is the convexity clause. The next clause asks for a characterization of the closed convex lower hull, whose support function on nonnegative weights is given by Theorem 16.",
+      "source_statement": "Open Questions (iv), first clause, in Section 7, page 17 of arXiv:2609.06312v1 asks if the orthonormal representation set is convex. Theorem 16’s proof on page 13 defines the set, and the paragraph following the theorem restates the convexity issue."
+    },
+    "dependencies": "The target directly imports Mathlib. Its concepts are simple graphs, finite cardinality, matrix positivity, trace and matrix actions, and real convexity. The separately pinned TrureTuring citation is a proof dependency.",
+    "domains": "The graph has a finite nonempty vertex type with decidable equality. The parameter, matrix entries, vertex-coordinate vectors, and convex scalars are real.",
+    "nonvacuity": "For each admitted graph and trace, M = (k/|V|)I together with the coordinate basis realizes a genuine member. The cited five-cycle at trace two falls inside the guards.",
+    "preparer": "site-publication-4f7ad2268f0384196bd9069dc43d130142ff8606",
+    "reviewer": "site-review-XtXo0WQ2PBKozr7gksRI0oiHkUE1ybNwh2q614T1aF8",
+    "source_sha256": "f3fe24f59dcdb813be0cf582a21da4bfaa14a93c9e46d7f5fd951ddc8f7aef73",
+    "target_digest": "e2012ef38a5498a7a1b6ec25e8ba9abef348310182660116c0476b6b9fc951ae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcel K. Carli Silva",
+      "Gabriel Coutinho",
+      "Thiago Oliveira",
+      "Levent Tunçel"
+    ],
+    "locator": "§7, “Open questions,” item (iv), first clause, p. 17. “Is the orthonormal representation set Mₖ(G) convex?”",
+    "path": "README.md",
+    "prior_credit": "The four authors posed the question in arXiv:2609.06312v1. TrureTuring's cited Lean theorem gives a negative answer to the convexity clause using the five-cycle at k = 2.",
+    "revision": "4f7ad2268f0384196bd9069dc43d130142ff8606",
+    "sha256": "f3fe24f59dcdb813be0cf582a21da4bfaa14a93c9e46d7f5fd951ddc8f7aef73"
+  },
+  "source_digest": "f3fe24f59dcdb813be0cf582a21da4bfaa14a93c9e46d7f5fd951ddc8f7aef73",
+  "sources": {
+    "README.md": {
+      "sha256": "f3fe24f59dcdb813be0cf582a21da4bfaa14a93c9e46d7f5fd951ddc8f7aef73"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n/-- The orthonormal representation set in the proof of Theorem 16. -/\ndef thetaRepresentationSet {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℝ) : Set (V → ℝ) :=\n  {x | (∀ i, 0 ≤ x i) ∧ ∃ M : Matrix V V ℝ,\n    M.PosSemidef ∧ (1 - M).PosSemidef ∧ M.trace = k ∧\n    ∃ u : V → V → ℝ,\n      (∀ i, u i ⬝ᵥ u i = 1) ∧\n      (∀ i j, G.Adj i j → u i ⬝ᵥ u j = 0) ∧\n      (∀ i, x i = u i ⬝ᵥ (M *ᵥ u i))}\n\n/-- The affirmative assertion in the first clause of Open Question (iv). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V], 1 ≤ Fintype.card V →\n    ∀ (G : SimpleGraph V) (k : ℝ), 0 < k → k ≤ Fintype.card V →\n      Convex ℝ (thetaRepresentationSet G k)\n",
+    "state": "preparing",
+    "target_digest": "e2012ef38a5498a7a1b6ec25e8ba9abef348310182660116c0476b6b9fc951ae"
+  },
+  "target_id": "proposition"
+}

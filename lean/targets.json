@@ -24,6 +24,30 @@
           "value": "定理 16 将非负权重上的 $\\varphi_k(G,\\cdot)$ 表为 $\\texttt{M}_k(G)$ 的支撑函数。本题询问由矩阵与正交归一表示实现的向量是否本身构成凸集。"
         }
       },
+      "review": {
+        "boundary_cases": "The trace bound includes k = |V|, where only the identity satisfies the matrix conditions. At k = 0 the extension is the zero singleton. With positive k above |V|, or on an empty vertex type, the membership conditions are infeasible.",
+        "correspondence": {
+          "conclusion": "The Lean target asserts real convexity of the representation set for all admitted graphs and trace parameters. The proposition is affirmative and the accompanying Solution.lean has the type of its negation.",
+          "correspondence": "Trace pairing with the identity is matrix trace. The complement convention in the source and the Gram constraint of Theorem 9 both give orthogonality on edges of G. Unfolding the frozen definitions gives the displayed set and assertion.",
+          "definitions": "Membership in the nonnegative vertex-coordinate space requires a common real symmetric positive semidefinite contraction with exact trace and a common family of vertex-indexed unit vectors orthogonal on graph edges. Each vertex coordinate is the associated quadratic form.",
+          "hypotheses": "The target quantifies over every finite nonempty simple graph and every real k with 0 < k ≤ |V|, the feasible positive trace range. The paper’s construction takes one matrix and one family for each member of the set.",
+          "reviewer": "site-review-XtXo0WQ2PBKozr7gksRI0oiHkUE1ybNwh2q614T1aF8",
+          "scope": "The source question is the convexity clause. The next clause asks for a characterization of the closed convex lower hull, whose support function on nonnegative weights is given by Theorem 16.",
+          "source_statement": "Open Questions (iv), first clause, in Section 7, page 17 of arXiv:2609.06312v1 asks if the orthonormal representation set is convex. Theorem 16’s proof on page 13 defines the set, and the paragraph following the theorem restates the convexity issue."
+        },
+        "dependencies": "The target directly imports Mathlib. Its concepts are simple graphs, finite cardinality, matrix positivity, trace and matrix actions, and real convexity. The separately pinned TrureTuring citation is a proof dependency.",
+        "domains": "The graph has a finite nonempty vertex type with decidable equality. The parameter, matrix entries, vertex-coordinate vectors, and convex scalars are real.",
+        "evidence": {
+          "audit_sha256": "4817b0442742a162fca12595bef106103b744a9b9d5a2eb2b0cdbfbb7bf73b07",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f9251845ec47a930ec674de1256fe986fe1f9d4a5563669b7a658dd92c1223f2"
+        },
+        "nonvacuity": "For each admitted graph and trace, M = (k/|V|)I together with the coordinate basis realizes a genuine member. The cited five-cycle at trace two falls inside the guards.",
+        "preparer": "site-publication-4f7ad2268f0384196bd9069dc43d130142ff8606",
+        "reviewer": "site-review-XtXo0WQ2PBKozr7gksRI0oiHkUE1ybNwh2q614T1aF8",
+        "source_sha256": "f3fe24f59dcdb813be0cf582a21da4bfaa14a93c9e46d7f5fd951ddc8f7aef73",
+        "target_digest": "e2012ef38a5498a7a1b6ec25e8ba9abef348310182660116c0476b6b9fc951ae"
+      },
       "source": {
         "authors": [
           "Marcel K. Carli Silva",
@@ -37,7 +61,7 @@
         "revision": "4f7ad2268f0384196bd9069dc43d130142ff8606",
         "sha256": "f3fe24f59dcdb813be0cf582a21da4bfaa14a93c9e46d7f5fd951ddc8f7aef73"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e2012ef38a5498a7a1b6ec25e8ba9abef348310182660116c0476b6b9fc951ae"
     }
   }
